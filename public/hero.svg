@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.55" stop-color="#3730a3"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.15" r="0.5">
+      <stop offset="0" stop-color="#fde68a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="420" fill="url(#sky)"/>
+  <rect width="1600" height="420" fill="url(#glow)"/>
+  <g fill="#ffffff" opacity="0.5">
+    <circle cx="120" cy="60" r="1.6"/><circle cx="260" cy="110" r="1.2"/><circle cx="420" cy="50" r="1.8"/>
+    <circle cx="610" cy="95" r="1.2"/><circle cx="760" cy="40" r="1.5"/><circle cx="980" cy="80" r="1.2"/>
+    <circle cx="1120" cy="35" r="1.6"/><circle cx="1460" cy="70" r="1.4"/><circle cx="1540" cy="130" r="1.1"/>
+    <circle cx="880" cy="140" r="1.1"/><circle cx="340" cy="160" r="1"/><circle cx="1320" cy="120" r="1.2"/>
+  </g>
+  <!-- distant hills -->
+  <path d="M0 330 C 200 290 380 300 560 320 C 760 342 900 296 1100 300 C 1300 304 1440 330 1600 310 L1600 420 L0 420 Z" fill="#ffffff" opacity="0.06"/>
+  <!-- lecture hall building -->
+  <g transform="translate(1010 150)" fill="url(#bld)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2">
+    <path d="M0 80 L210 10 L420 80 Z"/>
+    <rect x="10" y="80" width="400" height="16"/>
+    <rect x="35" y="96" width="22" height="150"/><rect x="95" y="96" width="22" height="150"/>
+    <rect x="155" y="96" width="22" height="150"/><rect x="243" y="96" width="22" height="150"/>
+    <rect x="303" y="96" width="22" height="150"/><rect x="363" y="96" width="22" height="150"/>
+    <rect x="0" y="246" width="420" height="16"/>
+    <rect x="-15" y="262" width="450" height="14"/>
+    <circle cx="210" cy="55" r="12" fill="none"/>
+  </g>
+  <!-- stacked books -->
+  <g transform="translate(70 250)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2">
+    <rect x="0" y="80" width="230" height="34" rx="4" fill="#ffffff" fill-opacity="0.10"/>
+    <rect x="18" y="46" width="200" height="34" rx="4" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="6" y="12" width="215" height="34" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+    <line x1="30" y1="97" x2="200" y2="97"/><line x1="45" y1="63" x2="190" y2="63"/><line x1="35" y1="29" x2="195" y2="29"/>
+  </g>
+  <!-- graduation cap -->
+  <g transform="translate(150 175)" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2">
+    <path d="M0 30 L70 0 L140 30 L70 60 Z"/>
+    <path d="M30 43 L30 70 C 50 84 90 84 110 70 L110 43"/>
+    <path d="M140 30 L140 70" fill="none"/>
+    <circle cx="140" cy="74" r="5"/>
+  </g>
+</svg>

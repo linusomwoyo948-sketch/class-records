@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect width="240" height="240" fill="#f5f6fb"/>
+  <g fill="none" stroke="#6366f1" stroke-opacity="0.06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- open book -->
+    <path d="M20 40 C 32 34 44 34 56 40 C 68 34 80 34 92 40 L92 76 C 80 70 68 70 56 76 C 44 70 32 70 20 76 Z"/>
+    <path d="M56 40 L56 76"/>
+    <!-- pencil -->
+    <path d="M150 30 L200 80 L190 90 L140 40 Z"/>
+    <path d="M190 90 L202 94 L198 82"/>
+    <!-- cap -->
+    <path d="M30 160 L70 144 L110 160 L70 176 Z"/>
+    <path d="M48 168 L48 184 C 60 192 80 192 92 184 L92 168"/>
+    <!-- calendar -->
+    <rect x="150" y="150" width="56" height="50" rx="6"/>
+    <path d="M150 166 L206 166 M164 142 L164 156 M192 142 L192 156"/>
+    <!-- dots -->
+    <circle cx="120" cy="120" r="2"/><circle cx="220" cy="120" r="2"/><circle cx="120" cy="220" r="2"/>
+  </g>
+</svg>

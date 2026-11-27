@@ -95,6 +95,13 @@ const SEMESTERS = ['Semester 1', 'Semester 2', 'Semester 3'];
 
 function errorMessage(err: unknown, fallback: string): string {
     console.error(err);
+    if (!navigator.onLine) {
+        return 'You appear to be offline. Check your internet connection and try again.';
+    }
+    const msg = (err as { message?: unknown })?.message;
+    if (typeof msg === 'string' && /fetch|network|load failed/i.test(msg)) {
+        return 'Could not reach the database. Check your internet connection and try again.';
+    }
     return fallback;
 }
 
@@ -308,14 +315,23 @@ function App() {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50">
-            <header className="bg-indigo-700 text-white">
-                <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <div
+            className="min-h-screen bg-slate-50 bg-fixed"
+            style={{ backgroundImage: "url('/pattern.svg')", backgroundSize: '240px 240px' }}
+        >
+            <header
+                className="relative overflow-hidden bg-indigo-900 bg-cover bg-center text-white"
+                style={{ backgroundImage: "url('/hero.svg')" }}
+            >
+                <div className="absolute inset-0 bg-gradient-to-r from-indigo-950/85 via-indigo-950/50 to-indigo-950/10" />
+                <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
                     <div className="flex items-center gap-3">
-                        <BookOpen className="h-8 w-8" />
+                        <div className="rounded-xl bg-white/15 p-2.5 ring-1 ring-white/25 backdrop-blur-sm">
+                            <BookOpen className="h-8 w-8" />
+                        </div>
                         <div>
-                            <h1 className="text-2xl font-semibold">Class Records</h1>
-                            <p className="text-sm text-indigo-100">
+                            <h1 className="text-3xl font-bold tracking-tight drop-shadow sm:text-4xl">Class Records</h1>
+                            <p className="mt-1 max-w-xl text-sm text-indigo-100 sm:text-base">
                                 Record each lecturer, unit, year, semester and venue, then find them again whenever you need.
                             </p>
                         </div>
@@ -323,8 +339,8 @@ function App() {
                 </div>
             </header>
 
-            <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[380px_1fr]">
-                <section className="h-fit rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-6">
+            <main className="relative mx-auto -mt-6 grid max-w-6xl gap-6 px-4 pb-10 sm:px-6 lg:grid-cols-[380px_1fr]">
+                <section className="h-fit rounded-2xl border border-white/70 bg-white/90 p-5 shadow-lg shadow-indigo-900/5 backdrop-blur lg:sticky lg:top-6">
                     <div className="mb-4 flex items-center justify-between">
                         <h2 className="text-lg font-semibold text-slate-900">
                             {editingId ? 'Edit class' : 'Add a class'}
@@ -463,7 +479,7 @@ function App() {
                 </section>
 
                 <section>
-                    <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="mb-4 flex flex-col gap-3 rounded-2xl bg-white/80 px-4 py-3 shadow-sm backdrop-blur sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 className="text-lg font-semibold text-slate-900">Saved classes</h2>
                             <p className="text-sm text-slate-500">
@@ -528,7 +544,7 @@ function App() {
                             </button>
                         </div>
                     ) : records.length === 0 ? (
-                        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                        <div className="rounded-2xl border border-dashed border-slate-300 bg-white/90 p-10 text-center text-sm text-slate-500">
                             No classes saved yet. Use the form to add your first class.
                         </div>
                     ) : filtered.length === 0 ? (
@@ -541,7 +557,7 @@ function App() {
                                 <li
                                     key={r.id}
                                     className={
-                                        'rounded-xl border bg-white p-4 shadow-sm ' +
+                                        'rounded-2xl border bg-white/95 p-4 shadow-md shadow-indigo-900/5 backdrop-blur transition hover:-translate-y-0.5 hover:shadow-lg ' +
                                         (editingId === r.id ? 'border-indigo-400 ring-2 ring-indigo-100' : 'border-slate-200')
                                     }
                                 >
